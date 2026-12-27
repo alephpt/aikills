@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="900" viewBox="0 0 224 900" stroke="#200f25" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#ffab76"/><stop offset=".18" stop-color="#ff5153"/><stop offset=".7" stop-color="#ec2344"/><stop offset=".71" stop-color="#ae1339"/><stop offset="1" stop-color="#701639"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".35" y2="1"><stop stop-color="#fff5ad"/><stop offset=".55" stop-color="#ffc23d"/><stop offset="1" stop-color="#f57827"/></linearGradient>
+    <linearGradient id="steel" x2="0" y2="1"><stop stop-color="white"/><stop offset=".56" stop-color="#e9dfe8"/><stop offset=".57" stop-color="#9d8caa"/><stop offset="1" stop-color="#56537f"/></linearGradient>
+    <g id="body">
+      <path fill="#332948" d="M75 112l-18 23 4 22 30 3 9-17 15 20 28-5-2-29-21-20z"/>
+      <path fill="#191429" d="M66 136l25 7-3 10-21 5m44-14 24-12 3 15-19 11"/>
+      <path fill="url(#shell)" d="M57 136l17-5 15 11-3 10 12 7-4 12H46l-1-12 6-6zM113 139l20-9 11 8-2 12 14 8 1 12h-46l-3-9 5-10z"/>
+      <path fill="#4b3b59" d="M47 162h48l1 8-50 1zm65 0h43l3 8h-48z" stroke-width="3"/>
+      <path fill="none" stroke="#ffe1be" stroke-width="4" d="M56 146l4-7 8-2m48 6 12-5"/>
+      <path fill="url(#shell)" d="M55 101l22-17 42 2 14 21-10 21-36 7-26-15z"/>
+      <path fill="#241e36" d="M80 127l42-5-3 12-33 4z" stroke-width="4"/>
+      <path fill="url(#gold)" d="M98 125l13-1-1 9-12 1z" stroke-width="3"/>
+      <path fill="#ff5636" d="M76 84C41 75 40 93 12 74l10 20-17 5c21 19 42-4 76 5z"/>
+      <path fill="#a2133d" stroke="none" d="M13 100c17 6 42-15 57-7l-6 5c-30-3-39 13-51 2"/>
+      <path fill="#321932" d="M64 102l48 2-6 16-20 4z"/>
+      <path fill="url(#shell)" d="M49 109Q48 87 75 90l17 13-10 18-19 4z"/>
+      <path fill="#fff5d7" stroke="none" d="M54 107l11-12 11 2-8 3-10 10z"/>
+      <path fill="#5d4f71" d="M78 115l15-11 20 10 22-5 2 14-28 12-26-6z"/>
+      <path fill="url(#shell)" d="M90 108l10-2 16 6-2 20-10 3-17-8z"/>
+    </g>
+    <g id="ranger">
+      <path fill="#693b32" d="M79 116l-16 22-7 21 23 5 19-23 15 21 27-9-15-37z"/>
+      <path fill="#442638" d="M56 143l32 7-5 8 12 6-3 8H47l-2-7zm54 8 26-8 5 13 16 6v10h-44z"/>
+      <path d="M54 147l30 7m29 2 23-8" stroke="#ee894a"/>
+      <path fill="url(#shell)" d="M56 88Q30 101 6 82l11 19-9 6q35 7 60-8l20 5z"/>
+      <path fill="url(#shell)" d="M66 89l47-4 21 47-7 7-21-4-9 6-19-8-25 6z"/>
+      <path fill="#744433" d="M63 116l60 2 6 9-68 2zM64 92l7-5 43 30-15 1z" stroke-width="4"/>
+      <path fill="url(#gold)" d="M100 116h15v14h-15z" stroke-width="3"/>
+      <path fill="var(--skin,#ffb579)" d="M69 89q-21 4-19 21l21 14 26-12-4-11-17 4z"/>
+      <path fill="url(#shell)" d="M73 103l12-4 8 17-12 5z" stroke-width="3"/>
+    </g>
+    <g id="face">
+      <path fill="var(--skin,#ffb579)" d="M67 41l42-14 31 19 3 20-4 10 2 6-11 10-28 5-29-10-12-17z"/>
+      <path fill="#8b334c" stroke="none" opacity=".46" d="M68 42l64 1 9 15-31 3-15-4-7 20 9 10 26 6-22 1-28-10z"/>
+      <path fill="#fff" stroke-width="3" d="M91 60l23 6-2 9-13 1-6-7zm34 6 12-9-2 14-8 3z"/>
+      <path fill="#24132b" d="M108 66v6m21-8v6"/>
+      <path fill="none" d="M89 58l26 8m10-1 12-9m-18 28 8-1"/>
+      <path fill="none" stroke="#c8524f" stroke-width="3" d="M98 80l-4 4m10-4-4 4"/>
+    </g>
+    <g id="ears">
+      <path fill="#4d3958" d="M56 50l19-4 10 8v21L74 84l-19-5z"/>
+      <circle fill="url(#shell)" cx="68" cy="65" r="13" stroke-width="4"/>
+      <path fill="#fff5ac" stroke="none" d="M61 61l11-3-6 7 6-2-9 9 1-7z"/>
+    </g>
+    <g id="gun">
+      <path fill="#3a324d" d="M119 106l14-7 48 3 7 13-9 12-29 1-2 8h-14l-3-10-12-2z"/>
+      <path fill="#615876" d="M145 98l4-9 14-1 3 11z" stroke-width="4"/>
+      <path fill="url(#steel)" d="M110 101l19-5h49l4 22-36-1-7 5h-29z"/>
+      <path fill="url(#shell)" d="M124 96h21l-5 16h-29l2-9z" stroke-width="3"/>
+      <path fill="#ff4d45" d="M155 105h26" stroke-width="7"/>
+      <path stroke="#ffcc5a" d="M156 105h24" stroke-width="4"/>
+      <path fill="#5b506e" d="M176 95h17l1 25-17 1z"/>
+      <path fill="#ff7541" d="M193 99l8 2v14l-8 1z" stroke-width="4"/>
+      <path fill="#5c486a" d="M106 117l14-5 8 10-4 12-15-1z"/>
+    </g>
+    <g id="heavy">
+      <path fill="#332543" d="M39 103L25 67l32 9 15 45-16 18-18-4z"/>
+      <path stroke="#ffc454" d="M37 81l9 21M48 86l5 12"/>
+      <path fill="url(#shell)" d="M48 126l-13-21 17-19 25 7 9 18-16 19z"/>
+      <path fill="url(#gold)" stroke-width="3" d="M58 98l5 6 9-1-5 7 2 8-10-4-7 4 2-10-6-6 8 1z"/>
+      <path fill="url(#steel)" d="M149 121h40l3 16-42-1z"/>
+      <path fill="#3a3148" d="M185 119l16 1v18l-17 1z"/>
+    </g>
+    <g id="helm">
+      <path fill="url(#shell)" d="M56 79C25 47 60 8 103 14q39 0 49 28l-4 13-65 6-6 19z"/>
+      <path fill="var(--trim,#e6dfef)" d="M95 15l16-1 22 31-13 2z" stroke-width="3"/>
+      <path fill="var(--trim,#e6dfef)" d="M78 47l73-9 5 9-64 11-8 16-8-1z"/>
+      <path fill="#fa6553" stroke="none" d="M53 50q7-25 36-29L67 34z"/>
+      <path fill="url(#shell)" d="M70 72l18 8 30 13-18 10-25-7z"/>
+      <use href="#ears"/>
+    </g>
+  </defs>
+  <!-- Valley slinger, flint and stone -->
+  <use href="#ranger"/><use href="#face"/>
+  <path fill="#553047" d="M57 74L38 53l14-2-18-24 27 6-4-19 22 9L92 5l12 14 38-6-11 15 18 4-16 13-28-5-16 20-10-11-13 28z"/>
+  <path fill="#a4584a" stroke="none" d="M50 37l20 3-6-16 17 9 11-18 5 10-17 13zm53-9 27-9-12 9 13 4z"/>
+  <path fill="url(#shell)" d="M52 42l42-13 41 5 5 12-43-3-42 15z" stroke-width="4"/>
+  <path fill="#ef8555" d="M74 62q-17-8-17 5t17 12z"/>
+  <path fill="#bc6835" d="M64 139l110-57 4 7-111 60z"/>
+  <path fill="url(#steel)" d="M168 78l39-12-28 33z"/>
+  <path d="M160 84l8 12m-14-9 8 11" stroke="#fff4b6" stroke-width="4"/>
+  <path fill="#ffc07d" d="M91 115l12-13 15 16-18 13zm30-11 8 14 23-4-3-16z"/>
+  <path fill="url(#steel)" d="M131 110l6-13 18-5 12 13-3 14-22 3z"/>
+  <path fill="#e6ebff" d="M137 108l12-10 8 2-12 12z" stroke="none"/>
+  <!-- Bow ranger -->
+  <g transform="translate(0 180)" style="--skin:#ffd2a5">
+    <path fill="url(#gold)" d="M78 37C38-17 42 45 5 33q3 26 35 25L17 70q36 7 50-20z"/>
+    <path fill="#ed6949" d="M67 102L14 65l11-7 49 38zM56 100L5 95l6-16 52 8z"/>
+    <use href="#ranger"/><use href="#face"/>
+    <path fill="url(#gold)" d="M73 87C42 71 39 16 95 15l23-10-3 10q24-1 33 32l-26-4-13-9q-6 13-23 15l7-13-6 11 1 39-7-9z"/>
+    <path fill="#fff6ba" stroke="none" d="M65 37l14-12 18-3-14 9z"/>
+    <path fill="none" stroke="#e6383f" d="M61 46l24-3m-25-6 15-2"/>
+    <path fill="#ee383b" d="M106 93l22 13 30-6 3 14-35 8-17-5z"/>
+    <path stroke="#ffebbe" stroke-width="3" fill="none" d="M151 37l-56 72 56 57"/>
+    <path fill="url(#gold)" d="M148 32q66 63-1 137 32-54 0-106z"/>
+    <path fill="#ffe6a5" stroke-width="4" d="M84 105h110l-3-7 25 10-24 9 2-6H82l-8 4v-15z"/>
+    <path fill="#aa5631" d="M154 101l15 1v23h-14zm-66-1 17-2 4 16-17 6z"/>
+  </g>
+  <!-- Redcoat musketeer -->
+  <g transform="translate(0 360)" style="--skin:#bd704c">
+    <path fill="#941537" d="M72 83Q21 98 11 144l49-10 27-19z"/>
+    <use href="#ranger"/><use href="#face"/>
+    <path fill="#412130" d="M116 76q-7 3-19 0 9 15 20 6 11 8 20-4zM74 44l14 5-8 32-23-5z"/>
+    <path fill="#39253e" d="M47 54L67 16l42-6 29 30 25 3-4 9H61z"/>
+    <path fill="url(#shell)" d="M56 30l72-3 8 11-94 10z"/>
+    <path fill="#fff6d9" d="M82 46Q17-18 7 36l20-8-6 15 21-4-6 14z"/>
+    <path fill="url(#gold)" d="M36 52l-8-6 105-9 23 5-81 8z"/>
+    <path fill="#ab5931" d="M67 105l35-2 11-12 86 2-2 15-77 2-39 17z"/>
+    <path fill="url(#steel)" d="M125 88h92v11h-92z"/>
+    <path fill="url(#gold)" stroke-width="4" d="M134 87h10v21h-10zm61-3h17v19h-17z"/>
+    <path fill="#e8d7bb" d="M91 104l17-6 8 14-16 9zm52 6 22-3-1 12-15 4z"/>
+  </g>
+  <!-- Captain / siege suit -->
+  <g transform="translate(0 540)"><use href="#body"/><use href="#gun"/><use href="#face"/><use href="#helm"/><use href="#heavy"/>
+    <path fill="url(#steel)" d="M82 87l23-6 32-4-4 16-25 9z"/>
+    <path stroke-width="3" d="M112 89l-1 5m8-6-1 4m8-5-1 3"/>
+  </g>
+  <!-- Solar champion -->
+  <g transform="translate(0 720)" style="--trim:#ffc653">
+    <path fill="url(#gold)" d="M57 100L5 55l18 37-12-1 33 34-13 4 30 10z"/>
+    <use href="#body"/><use href="#gun"/><use href="#face"/><use href="#helm"/><use href="#heavy"/>
+    <path fill="url(#gold)" d="M83 47L25 7l13 30-13-5 26 27 27 1zm13-6 23-1 18-36 7 36 14-5-12 16-37 6z"/>
+    <path fill="#39142b" d="M83 54l62-4-3 23-38 1-15-8z"/>
+    <path stroke="#fff099" d="M100 59l16 7m14-1 8-7"/>
+    <path fill="url(#gold)" d="M142 99l17-16h42l11 8-6 10z"/>
+    <circle fill="url(#gold)" cx="162" cy="108" r="15"/><circle fill="#fffecb" cx="162" cy="108" r="8" stroke="none"/>
+  </g>
+</svg>

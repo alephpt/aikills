@@ -1,0 +1,10 @@
+/node_modules/
+/build/
+/.qa/
+/.context/
+/.pdl/
+/.sessions/
+.env
+.env.*
+.aws/
+.npmrc

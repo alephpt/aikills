@@ -1,0 +1,21 @@
+{
+  "name": "aikills",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.15.0 || >=26",
+    "npm": ">=12"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.js",
+    "release": "node tools/release.mjs"
+  },
+  "dependencies": {
+    "cloudcanvas": "https://codeload.github.com/CloudsEcosys/cloudcanvas/tar.gz/1f3df607968c3e14e74869434fd44332fbfe5af4"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

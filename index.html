@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AIkills • Humans vs Robots</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./src/game.css">
+  <script type="importmap">{"imports":{"cloudcanvas":"./node_modules/cloudcanvas/index.js"}}</script>
+  <script type="module" src="./src/controls.js"></script>
+</head>
+<body>
+<main id="stage" aria-label="Humans versus robots">
+  <canvas id="world" width="1920" height="1080" aria-hidden="true"></canvas>
+  <div id="battle"></div>
+  <header>
+    <section class="team human">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M7 55V32L23 9h54l16 23v23L77 38H23zm6-5 14-6v17l16 8v24L16 72zm74 0-14-6v17l-16 8v24l27-21zM34 44h32L50 62z"/>
+      </svg>
+      <div><strong>Humans</strong><span class="prompt">Type human to join</span></div>
+      <div class="record"><div class="leader"><span></span><b></b></div><span class="kills"></span></div>
+      <div class="score"><output id="humans">0</output>/8</div>
+    </section>
+    <section class="team ai">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path fill-rule="evenodd" d="M46 13a8 8 0 1 1 8 0v10h19l14 16v28L73 82H27L13 67V39l14-16h19zM23 43v15l13 9 9-4v-9zm54 0v15l-13 9-9-4v-9zM1 43h8v23H1zm90 0h8v23h-8zM35 87h30v6H35z"/>
+      </svg>
+      <div><strong>Robots</strong><span class="prompt">Type ai to join</span></div>
+      <div class="record"><div class="leader"><span></span><b></b></div><span class="kills"></span></div>
+      <div class="score"><output id="robots">0</output>/8</div>
+    </section>
+    <section id="watch"><span id="mode">DEMO</span><time>00:00</time></section>
+  </header>
+  <div id="waiting" hidden></div>
+  <footer>
+    <section id="humanLeader" class="captain human" aria-label="Human leader">
+      <div class="portrait"><div></div></div>
+      <div class="summary"><div><strong class="identity"></strong><b class="tier"></b><span class="frags"></span></div>
+        <div class="meter"><i></i><span class="progress"></span></div></div>
+    </section>
+    <section id="leaders"><span>KO streak</span><output id="streak"><strong></strong><b></b></output></section>
+    <section id="pilot"><small>Selected</small>
+      <div><strong id="pilotName"></strong><span id="rank"></span></div><small id="progress"></small>
+    </section>
+    <button id="tap"><svg viewBox="0 0 50 64" aria-hidden="true"><path d="M28 0h20L30 25h16L7 64l12-30H3z"/></svg><span>Tap to fire<small id="charge"></small></span></button>
+    <button id="menu" aria-expanded="false" aria-controls="panel">
+      <svg viewBox="0 0 44 42" aria-hidden="true"><path d="M21 23a10 10 0 1 0-9 0Q1 26 1 37h27v-6h-5v-7zM31 16v8h-7v6h7v8h6v-8h7v-6h-7v-8z"/></svg>Join
+    </button>
+    <section id="aiLeader" class="captain ai" aria-label="Robot leader">
+      <div class="portrait"><div></div></div>
+      <div class="summary"><div><strong class="identity"></strong><b class="tier"></b><span class="frags"></span></div>
+        <div class="meter"><i></i><span class="progress"></span></div></div>
+    </section>
+  </footer>
+  <div id="result" hidden><small>Match complete</small><strong></strong><button id="replay">Play again</button></div>
+  <form id="panel" hidden>
+    <label for="name">Join the arena</label><input id="name" placeholder="Player name" autocomplete="off" maxlength="32">
+    <button value="human" class="human">Human</button><button value="ai" class="ai">AI</button>
+    <output id="feedback"></output>
+    <button type="button" id="fresh">New match</button><button type="button" id="demo">Demo match</button>
+  </form>
+</main>
+</body>
+</html>

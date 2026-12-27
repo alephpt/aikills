@@ -1,0 +1,186 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #07071b; color: #fff; font: 700 30px 'Noto Sans', Arial, sans-serif; overflow: hidden; user-select: none }
+button, input { font: inherit; color: inherit; border: none; border-radius: 0; padding: 0 }
+button { cursor: pointer; touch-action: manipulation; text-transform: uppercase; font-weight: 900; background: none }
+button:focus-visible, input:focus-visible { outline: 5px solid #ffdb77; outline-offset: 3px }
+button:disabled { cursor: default }
+[hidden], .clean footer button, .clean #pilot, .clean #panel, .clean #replay { display: none !important }
+svg { fill: currentColor }
+#stage, #battle, #world { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden }
+#stage { left: 50%; top: 50%; background: #16122d; isolation: isolate; --sun: #ffe061 }
+#world { pointer-events: none; filter: brightness(.78) saturate(.86) blur(1.8px) }
+#battle::before {
+  content: 'VS'; position: absolute; left: 50%; top: 583px; transform: translate(-50%,-50%) skew(-15deg) scaleY(.8);
+  font: 1000 106px/1 'Noto Sans', sans-serif; color: #8276b3; letter-spacing: -5px
+}
+.human { --hot: #ff474e; --light: #ff9181; --shade: #90143b; --angle: 90deg; --img: url(../art/human.svg) }
+.ai { --hot: #208cff; --light: #59eaff; --shade: #144bb5; --angle: 270deg; --img: url(../art/ai.svg) }
+header { position: absolute; inset: 0 0 auto; height: 110px; display: flex; justify-content: space-between; pointer-events: none }
+.team {
+  position: relative; width: 836px; height: 100px; display: flex; align-items: center; gap: 19px; padding: 0 108px 6px 27px;
+  background: linear-gradient(var(--angle), var(--shade), #0f102d 70%); box-shadow: inset 0 -6px var(--hot), inset 0 -10px #ffffff3b;
+  clip-path: polygon(0 0,100% 0,93% 100%,0 100%)
+}
+.team::before, .team::after { content: ''; position: absolute; width: 200px; height: 100%; z-index: -1; transform: skew(-23deg) }
+.team::before { left: -30px; background: linear-gradient(110deg, var(--hot), transparent); border-right: 3px solid #ffffff2d }
+.team::after { right: -132px; background: var(--hot); box-shadow: -14px 0 #090b25, -27px 0 var(--shade) }
+.team.ai { padding: 0 27px 6px 108px; flex-direction: row-reverse; clip-path: polygon(0 0,100% 0,100% 100%,7% 100%); text-align: right }
+.team.ai::before { left: auto; right: -30px; transform: scaleX(-1) skew(-23deg) }
+.team.ai::after { left: -132px; transform: scaleX(-1) skew(-23deg) }
+.team svg { width: 84px; filter: drop-shadow(0 5px #0a0b276b) }
+.team strong { display: block; width: 243px; font: 1000 46px/.95 'Noto Sans',sans-serif; text-transform: uppercase; transform: skew(-12deg); transform-origin: left; letter-spacing: -2px; text-shadow: 0 5px var(--shade) }
+.team.ai strong { transform-origin: right }
+.prompt, .kills { display: block; margin-top: 2px; font-size: 25px; color: #eeeaff }
+.record { flex: 1; min-width: 0; text-align: center; font-size: 27px }
+.leader, #leaders output { display: flex; align-items: center; justify-content: center; gap: 9px }
+.leader span, #leaders strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.leader::before { content: ''; background: var(--sun); width: 27px; height: 22px; flex-shrink: 0; clip-path: polygon(0 10%,30% 42%,50% 0,70% 42%,100% 10%,86% 95%,14% 95%) }
+.leader b, #leaders b { color: var(--sun); white-space: nowrap; font-size: 24px }
+.kills { color: var(--light); text-transform: uppercase; font-weight: 900 }
+.score { font: italic 900 34px/1 'Noto Sans',sans-serif; color: #aaaecd; letter-spacing: -1px }
+.score output { font-size: 68px; color: var(--light); text-shadow: 0 0 22px var(--shade) }
+#watch {
+  position: absolute; inset: 0 auto auto 50%; transform: translateX(-50%); background: #9a90bd; width: 362px; height: 111px;
+  clip-path: polygon(0 0,100% 0,83% 94%,78% 100%,22% 100%,17% 94%); text-align: center; padding-top: 1px
+}
+#watch::before { content: ''; position: absolute; inset: 0 4px 5px; background: linear-gradient(#070923,#29264e); clip-path: inherit; z-index: -1 }
+#mode { font-size: 25px; letter-spacing: 5px; text-transform: uppercase; color: #d4d4ff }
+#mode::before { content: ''; display: inline-block; width: 13px; height: 13px; margin-right: 14px; background: #69ffcf; box-shadow: 0 0 15px #44ffb0; border-radius: 50% }
+time { display: block; font: 900 54px/1 'Noto Sans',sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -2px }
+
+/* Each slot keeps its own hit region and shadow, independent of the idle animation. */
+.unit { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; text-transform: none; -webkit-tap-highlight-color: transparent }
+.plate {
+  display: flex; align-items: center; padding: 2px 12px 2px 3px; background: #0c0f29ef; border-radius: 9px;
+  gap: 9px; font: 800 30px/36px 'Noto Sans', Arial, sans-serif; box-shadow: 0 0 0 2px #ffffff3d
+}
+.plate b { background: var(--shade); border-radius: 7px; width: 40px; color: white; box-shadow: inset 0 0 0 2px var(--hot); font-weight: 900 }
+.name { display: block; max-width: 162px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+.hp, .meter { display: block; background: #110e22; height: 15px; padding: 3px; width: 156px; border-radius: 4px }
+.hp i, .meter i { display: block; height: 100%; background: var(--hot); box-shadow: inset 0 3px var(--light); transition: width .16s }
+.rig { position: absolute; inset: 55px 0 0; display: flex; justify-content: center; pointer-events: none; transform-origin: center bottom }
+.armor { position: absolute; inset: 0; transform: scaleX(var(--face)); pointer-events: none }
+.attacking { z-index: 1 }
+.sprite {
+  position: absolute; left: calc(50% + 10px); bottom: 0; height: 100%; aspect-ratio: 224/180; background: var(--img) 0 var(--tier) / 100% 500% no-repeat;
+  transform-origin: bottom center; animation: idle 1.4s var(--delay) ease-in-out alternate infinite;
+  filter: drop-shadow(0 0 2px var(--light)) drop-shadow(0 0 var(--aura) var(--hot))
+}
+@keyframes idle { from { transform: translateX(-50%) scaleY(.98) } to { transform: translateX(-50%) scaleY(1.025) } }
+.fighter.ai[data-level="2"] .armor { animation: hover 1.1s var(--delay) ease-in-out alternate infinite }
+@keyframes hover { to { translate: 0 12px } }
+.shadow {
+  position: absolute; bottom: -10px; width: 190px; height: 45px; border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, #060a21 46%, #0a0b1cc2 75%, transparent)
+}
+.unit:hover .plate { box-shadow: 0 0 0 3px white }
+.selected .shadow { border: 5px solid var(--sun); width: 206px; box-shadow: 0 0 20px #ffae28, inset 0 0 22px #ffac47 }
+.selected .plate { color: #181126; background: var(--sun); box-shadow: 0 0 0 4px #1a101e }
+.selected .plate b { background: #271c34; color: var(--sun); box-shadow: none }
+.shot, .burst { pointer-events: none; z-index: 2 }
+.shot div { position: relative; transform-origin: 0 0 }
+.shot i { position: absolute; height: 7px; width: 18%; border-radius: 10px; background: linear-gradient(90deg, transparent, var(--hot) 40%, white 94%); box-shadow: 0 0 15px var(--hot); animation: fire var(--flight) linear both; scale: var(--size) }
+@keyframes fire { from { left: 0; opacity: 0 } 2%,94% { opacity: 1 } to { left: 100%; transform: translateX(-100%); opacity: 0 } }
+.shot:is([data-weapon=rock],[data-weapon=spear]) i { animation: fire var(--flight) linear both, lob var(--flight) ease-out both }
+@keyframes lob { from { rotate: -19deg } 50% { translate: 0 -136px; rotate: 0deg; animation-timing-function: ease-in } to { rotate: 19deg } }
+.shot[data-weapon=rock] i, .shot[data-weapon=ball] i { width: 38px; height: 34px; border-radius: 43%; background: radial-gradient(at 30% 23%,white,#787684 38%,#3d3652 60%); border: 4px solid #241627; box-shadow: 0 0 8px #ffebb6 }
+.shot[data-weapon=ball] i { width: 20px; height: 20px; box-shadow: -25px 0 18px #ffdf56 }
+.shot:is([data-weapon=spear],[data-weapon=arrow]) i { height: 12px; width: 113px; background: #ffb154; border: 3px solid #482842; box-shadow: 0 0 8px #fff4b5 }
+.shot[data-weapon=arrow] i { width: 82px; height: 10px }
+.shot:is([data-weapon=spear],[data-weapon=arrow]) i::after { content: ''; position: absolute; top: -12px; right: -13px; width: 38px; height: 30px; background: linear-gradient(white 50%,#71829c 51%); clip-path: polygon(0 0,100% 50%,0 100%,12% 50%) }
+.shot[data-weapon=spark] i { width: 60px; height: 12px }
+.shot[data-weapon=pulse] i { width: 38px; height: 38px; background: #1beeff55; border: 6px solid #abffff; border-radius: 50% }
+.shot[data-weapon=shell] i { width: 69px; height: 28px; border: 4px solid #051636; background: linear-gradient(90deg,#aafaff,#2249bf 60%,#ff4c64); border-radius: 6px 20px 20px 6px }
+.shot[data-weapon=solar] i, .shot[data-weapon=plasma] i { height: 18px; --hot: #ffa423; box-shadow: 0 0 23px var(--hot) }
+.shot[data-weapon=plasma] i { --hot: #b659ff }
+.shot b { position: absolute; left: 100%; width: 98px; height: 98px; background: radial-gradient(white 23%, var(--light) 43%, var(--hot) 64%); clip-path: polygon(45% 29%,76% 1%,68% 40%,100% 52%,67% 62%,85% 92%,54% 72%,30% 100%,29% 66%,0 69%,23% 44%,8% 13%); animation: hit .15s .16s linear both }
+.shot[data-special] i { animation-delay: var(--cast); translate: 0 -50% }
+.shot b { animation-delay: calc(var(--cast) + var(--flight)); scale: var(--size) }
+.shot:not([data-special="0"]) b { width: 138px; height: 138px }
+.shot.human:not([data-special="0"]) i {
+  height: 38px; width: 151px; border: none; border-radius: 70% 20px 20px 70%;
+  background: linear-gradient(90deg,#ff421800,#ff390e 35%,#ffd700 65%,white 95%); box-shadow: 0 0 25px #ff5100; animation-name: fire
+}
+.shot:not([data-special="0"]) i::after { content: none }
+.shot.human[data-special="50"] i { height: 20px; box-shadow: 0 0 18px #ff5300, -33px -35px #ffbb20, -33px 35px #ff9b26 }
+.shot.human[data-special="100"] i { width: 80px; height: 80px; border-radius: 50%; animation: fire var(--flight) linear var(--cast) both, meteor var(--flight) ease-out var(--cast) both; background: radial-gradient(white 24%,#ffec52 43%,#ff6d0d 66%); box-shadow: -36px 0 22px #ff3300, 0 0 30px #ff9e00 }
+@keyframes meteor { from { rotate: -35deg } 45% { translate: 0 -192px; rotate: 0deg; animation-timing-function: ease-in } to { rotate: 39deg } }
+.shot.ai:not([data-special="0"]) i { height: 17px; width: 125px; border: none; border-radius: 50%; background: #dcffff; box-shadow: 0 0 21px #12edff, -30px 32px #6cdfff, -30px 32px 24px #00d0ff }
+.shot.ai[data-special="50"] i {
+  height: 94px; width: 100%; scale: 1; background: #d3feff; animation: zap var(--flight) linear var(--cast) both;
+  clip-path: polygon(0 50%,25% 8%,21% 54%,49% 11%,46% 45%,71% 9%,68% 47%,100% 49%,65% 65%,68% 33%,41% 70%,45% 35%,17% 83%,21% 32%)
+}
+.shot.ai[data-special="50"] div { filter: drop-shadow(0 0 8px #1fd7ff) }
+@keyframes zap { from { opacity: 0; transform: scaleX(.04) } 30%,80% { opacity: 1; transform: scaleX(1) } to { opacity: 0 } }
+.shot.ai[data-special="100"] i { background: #ebc7ff; box-shadow: 0 0 17px #a84aff }
+.shot.ai[data-special="100"]::after { content: ''; position: absolute; left: var(--dx); bottom: calc(-1 * var(--dy)); margin-left: -34px; width: 68px; height: 950px; background: linear-gradient(90deg,#7f32ff,#aff,white,#aff,#7f32ff); box-shadow: 0 0 32px #6290ff; animation: zap .24s linear calc(var(--cast) + 140ms) both }
+@keyframes hit { from { transform: translate(-50%,-50%) scale(.2); opacity: 0 } 35% { opacity: 1 } to { transform: translate(-50%,-50%) scale(1.25); opacity: 0 } }
+.burst span { display: block; text-align: center; font: italic 1000 42px 'Noto Sans',sans-serif; color: var(--sun); paint-order: stroke fill; -webkit-text-stroke: 9px #181230; animation: pop .75s both }
+.ko span { color: white; font-size: 63px; -webkit-text-stroke-color: #a42c48 }
+@keyframes pop { from { transform: scale(.2) } 25% { transform: scale(1.25) } 65% { opacity: 1 } to { transform: translateY(-75px); opacity: 0 } }
+
+footer {
+  position: absolute; inset: auto 0 0; height: 110px; display: flex; align-items: center; padding: 0 18px; gap: 15px;
+  background: linear-gradient(110deg,#141839,#0b0e25); border-top: 4px solid #7174a2; box-shadow: 0 -6px 0 #11112d
+}
+.captain { display: flex; align-items: center; gap: 15px; width: 500px; min-width: 0 }
+.captain.ai { flex-direction: row-reverse }
+.clean .captain { width: 38% }
+.portrait { width: 97px; height: 88px; clip-path: polygon(13% 0,100% 0,100% 82%,85% 100%,0 100%,0 16%); background: linear-gradient(130deg,var(--shade),var(--hot)); overflow: hidden }
+.portrait div { width: 208px; height: 167px; transform: translate(-45px,-12px); background: var(--img) 0 var(--tier) / 100% 500% no-repeat }
+.ai .portrait { transform: scaleX(-1) }
+.summary { flex: 1; min-width: 0 }
+.summary > div:first-child, #pilot div { display: flex; align-items: baseline; gap: 12px; white-space: nowrap }
+.identity, #pilotName { overflow: hidden; text-overflow: ellipsis; font-size: 31px; font-weight: 900 }
+.tier, #rank, #streak b { font-size: 24px; color: var(--sun); flex-shrink: 0 }
+.frags { margin-left: auto; font-size: 25px; color: var(--light) }
+.meter { position: relative; width: 100%; height: 40px; background: #252940; border: 2px solid var(--hot); border-radius: 7px; margin-top: 3px; overflow: hidden }
+.meter i { background: linear-gradient(var(--hot),var(--shade)); height: 100%; border-radius: 3px }
+.progress { position: absolute; inset: 0; text-align: center; line-height: 36px; font-size: 25px; font-weight: 900; paint-order: stroke fill; -webkit-text-stroke: 5px #141429 }
+#pilot { width: 248px; text-align: center; border-left: 2px solid #343956; line-height: 1.15; padding: 0 4px }
+#pilot div { justify-content: center }
+#pilot small, #leaders span { display: block; color: #d2d5f6; font-size: 22px; margin: 3px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#pilot small:first-child, #leaders span { text-transform: uppercase; font-weight: 900; letter-spacing: 1px; color: var(--sun) }
+#leaders { flex: 1; min-width: 0; text-align: center; border-left: 2px solid #343956 }
+#streak strong { font-size: 29px }
+#streak b:empty { display: none }
+#streak b { color: #ffaf63 }
+.clean #streak { text-align: center; font-size: 31px }
+footer button, #replay {
+  display: flex; align-items: center; justify-content: center; gap: 16px; height: 98px; font: italic 1000 40px/1 'Noto Sans',sans-serif;
+  border-radius: 13px; background: linear-gradient(#ffed7f, #ffb832); color: #281727; box-shadow: inset 0 5px #fff5b9, 0 8px #b05d18;
+  margin-bottom: 7px; transform: skew(-6deg); transition: translate .08s
+}
+#tap, #menu { height: 78px; gap: 7px }
+footer button svg { width: 29px; height: 42px }
+#tap { width: 236px; font-size: 28px }
+#charge { display: block; font: 850 23px/1.4 'Noto Sans',sans-serif; letter-spacing: 1px }
+#tap[data-ready=true] { box-shadow: inset 0 5px #fff5b9, 0 8px #b05d18, 0 0 33px #ffbc506e }
+#menu { width: 128px; background: linear-gradient(#434e7d,#282f56); box-shadow: inset 0 4px #6979ac, 0 8px #1c1b3e; color: white; font-size: 26px }
+footer button:hover:enabled, #replay:hover, #panel button:hover { filter: brightness(1.14) }
+footer button:enabled:active, #replay:active, #panel button:active { translate: 0 6px }
+#tap:disabled { filter: saturate(.38) brightness(.84) }
+#waiting, #result { position: absolute; text-align: center; background: #0a0a23e6; text-transform: uppercase; font-weight: 1000 }
+#waiting { left: 50%; top: 746px; transform: translateX(-50%); white-space: nowrap; border-radius: 12px; padding: 18px 40px; font-size: 37px; letter-spacing: 1px }
+#result { inset: 101px 0 110px; display: grid; place-items: center; align-content: center; gap: 17px; background: radial-gradient(#100b32ee,#0a0b24bf); animation: victory .25s .42s backwards }
+@keyframes victory { from { opacity: 0 } }
+#result small { font-size: 35px; letter-spacing: 8px; color: var(--sun) }
+#result strong { font: italic 1000 135px/1.15 'Noto Sans',sans-serif; text-shadow: 0 8px #493b83 }
+#replay { padding: 0 75px; margin-top: 45px }
+#panel {
+  position: absolute; right: 40px; bottom: 155px; width: 680px; background: #121533; padding: 40px;
+  border: 4px solid #525b94; border-radius: 22px; box-shadow: 0 24px 120px #0c032bc9;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: center
+}
+#panel label, #name, #feedback { grid-column: 1/-1 }
+#panel label { font: italic 900 43px 'Noto Sans',sans-serif; text-transform: uppercase }
+#name, #panel button { border-radius: 12px; padding: 19px; background: #353c61 }
+#panel button { background: var(--shade,#343c60) }
+#name { background: #0c0d21; border: 2px solid #858fcd; min-width: 0 }
+#feedback { font-size: 26px; color: var(--sun) }
+@media (prefers-reduced-motion: reduce) {
+  .sprite { animation: none; transform: translateX(-50%) }
+  #result, .fighter.ai[data-level="2"] .armor { animation: none }
+  .burst span { animation-duration: .01s; animation-delay: 0s }
+  .hp i, .meter i { transition: none }
+}
